@@ -54,6 +54,13 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": [
+              "48902d24216f4cb28b53c2fb51cbceef.vfs.cloud9.us-east-1.amazonaws.com"
+            ],
+            "host": "0.0.0.0",
+            "port": 8080
+          },
           "configurations": {
             "production": {
               "buildTarget": "angular-website:build:production"

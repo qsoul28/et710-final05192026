@@ -1,0 +1,115 @@
+.resume-page {
+  padding: 40px 15px;
+}
+
+.resume-page h2 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.resume-page h3 {
+  color: #333;
+  margin-top: 25px;
+}
+
+.resume-card {
+  background: #ffffff;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.resume-card h1 {
+  font-weight: 700;
+}
+
+.resume-card ul {
+  margin-left: 20px;
+}
+
+.resume-page {
+  animation: fadeUp 0.8s ease both;
+}
+
+.resume-page h2,
+.resume-page h3 {
+  animation: fadeInLeft 0.8s ease both;
+}
+
+.resume-card {
+  animation: popIn 0.85s ease 0.2s both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.resume-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(26, 22, 18, 0.18);
+}
+
+.resume-card h3 {
+  position: relative;
+}
+
+.resume-card h3::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  margin-top: 6px;
+  background: #c8431a;
+  transition: width 0.35s ease;
+}
+
+.resume-card h3:hover::after {
+  width: 120px;
+}
+
+.resume-card li {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.resume-card li:hover {
+  transform: translateX(6px);
+  color: #c8431a;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

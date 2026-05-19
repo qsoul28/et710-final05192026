@@ -1,0 +1,211 @@
+:host {
+  display: block;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+}
+
+.jumbotron {
+  display: flex;
+  align-items: center;
+  background-image: url('https://content.codecademy.com/projects/make-a-website/lesson-4/jumbotron.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  height: 500px;
+  text-shadow: 0.25px 0.25px 0.25px #000000;
+}
+
+.jumbotron h2 {
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+}
+
+.jumbotron h3 {
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+section .row img {
+  margin: 0 0 30px;
+  width: 100%;
+}
+
+.btn.btn-primary {
+  border-radius: 2px;
+  border: 0;
+  color: #fbd1d5;
+  text-shadow: none;
+  background-color: #ffffff;
+}
+
+.btn.btn-primary:hover {
+  color: #ffffff;
+  background-color: #fbd1d5;
+}
+
+.btn-secondary {
+  background-color: #e8dfe0;
+  color: #ffffff;
+  margin: 0 10px 30px;
+  border-radius: 2px;
+}
+
+.btn-secondary:hover {
+  color: #ffffff;
+  background-color: #fbd1d5;
+}
+
+.action-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+footer {
+  font-size: 12px;
+  padding: 20px 0;
+}
+
+footer .row {
+  display: flex;
+  align-items: center;
+}
+
+footer .col-sm-8 {
+  display: flex;
+  justify-content: flex-end;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li img {
+  width: 32px;
+  height: 32px;
+}
+
+.jumbotron {
+  animation: heroZoom 1.1s ease both;
+  overflow: hidden;
+}
+
+.jumbotron h2 {
+  animation: fadeUp 0.9s ease 0.15s both;
+}
+
+.jumbotron h3 {
+  animation: fadeUp 0.9s ease 0.3s both;
+}
+
+.jumbotron .btn {
+  animation: fadeUp 0.9s ease 0.45s both;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.jumbotron .btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.container .col-sm-6 {
+  animation: fadeUp 0.75s ease both;
+}
+
+.container .col-sm-6:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.container .col-sm-6:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.container .col-sm-6:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.container .col-sm-6:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.container .col-sm-6 img {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+
+.container .col-sm-6:hover img {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+  filter: saturate(1.1);
+}
+
+.container .col-sm-6 p {
+  transition:
+    color 0.25s ease,
+    letter-spacing 0.25s ease;
+}
+
+.container .col-sm-6:hover p {
+  color: #c8431a;
+  letter-spacing: 0.08em;
+}
+
+.action-row .btn {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.action-row .btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+footer {
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+
+footer li img {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+footer li img:hover {
+  transform: translateY(-4px) rotate(-6deg) scale(1.1);
+  opacity: 0.8;
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

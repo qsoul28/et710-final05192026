@@ -1,0 +1,241 @@
+<div class="game-page">
+  <header class="game-hero">
+    <div>
+      <p class="eyebrow">CUNY.cloud Tabletop Arcade</p>
+      <h1>Yacht Dice <span>World Table</span></h1>
+      <p class="tagline">
+        A polished dice-table game inspired by worldwide classic board-game collections:
+        roll, hold, score, and compete with 2–4 players.
+      </p>
+    </div>
+
+    <div class="score-card">
+      <span>Current Turn</span>
+      <strong>{{ gameOver ? 'Game Over' : currentPlayer.name }}</strong>
+      <p>Round {{ round }} · Rolls left: {{ rollsLeft }}</p>
+    </div>
+  </header>
+
+  <section class="player-setup">
+    <div>
+      <div class="section-label">Local Players</div>
+      <h2>Choose competitors</h2>
+      <p>Choose 2–4 players before scoring starts.</p>
+    </div>
+
+    <div class="player-buttons">
+      <button type="button" [class.active]="playerCount === 2" (click)="setPlayerCount(2)">
+        2 Players
+      </button>
+
+      <button type="button" [class.active]="playerCount === 3" (click)="setPlayerCount(3)">
+        3 Players
+      </button>
+
+      <button type="button" [class.active]="playerCount === 4" (click)="setPlayerCount(4)">
+        4 Players
+      </button>
+    </div>
+  </section>
+
+  <main class="world-table">
+    <section class="dice-console">
+      <div class="console-top">
+        <div>
+          <div class="section-label">Dice Tray</div>
+          <h2>Roll zone</h2>
+        </div>
+
+        <div class="turn-token">
+          {{ currentPlayer.id }}
+        </div>
+      </div>
+
+      <p class="message">{{ message }}</p>
+
+      <div class="tray">
+        <div class="tray-rim">
+          <div class="felt">
+            <div class="dice-row">
+              @for (die of dice; track $index) {
+                <button
+                  type="button"
+                  class="die"
+                  [class.held]="held[$index]"
+                  [class.rolling-die]="isRolling && !held[$index]"
+                  (click)="toggleHold($index)"
+                >
+                  <span>{{ die }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hold-row">
+        @for (die of dice; track $index) {
+          <button
+            type="button"
+            class="hold-slot"
+            [class.active]="held[$index]"
+            (click)="toggleHold($index)"
+          >
+            {{ held[$index] ? 'Held' : 'Hold' }}
+          </button>
+        }
+      </div>
+
+      <div class="dice-visual">
+        <div class="dice-total-card">
+          <span>Dice Total</span>
+          <strong>{{ diceTotal }}</strong>
+        </div>
+
+        <div class="mini-bars">
+          @for (die of dice; track $index) {
+            <div class="mini-bar">
+              <div [style.height.%]="die * 16.66"></div>
+              <span>{{ die }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button
+          type="button"
+          class="roll-btn"
+          (click)="rollDice()"
+          [disabled]="rollsLeft === 0 || gameOver || isRolling"
+        >
+          {{ isRolling ? 'Rolling...' : 'Roll Dice' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetGame()">
+          Reset Game
+        </button>
+      </div>
+    </section>
+
+    <section class="scorecard-console">
+      <div class="scorecard-header">
+        <div>
+          <div class="section-label">Scorecard</div>
+          <h2>Category sheet</h2>
+        </div>
+
+        <div class="score-mini">
+          <span>Total</span>
+          <strong>{{ totalScore(currentPlayer) }}</strong>
+        </div>
+      </div>
+
+      <div class="score-table">
+        <div class="score-row score-head">
+          <span>Category</span>
+          <span>Preview</span>
+
+          @for (player of players; track player.id) {
+            <span>P{{ player.id }}</span>
+          }
+
+          <span>Pick</span>
+        </div>
+
+        @for (category of categories; track category.key) {
+          <div class="score-row">
+            <span>
+              <strong>{{ category.name }}</strong>
+              <small>{{ category.description }}</small>
+            </span>
+
+            <strong>{{ previewScore(category) }}</strong>
+
+            @for (player of players; track player.id) {
+              <strong [class.current-score]="player.id === currentPlayer.id">
+                {{ player.scores[category.key] === null ? '-' : player.scores[category.key] }}
+              </strong>
+            }
+
+            <button
+              type="button"
+              (click)="scoreCategory(category)"
+              [disabled]="
+                currentPlayer.scores[category.key] !== null ||
+                rollsLeft === 3 ||
+                gameOver ||
+                isRolling
+              "
+            >
+              {{ currentPlayer.scores[category.key] === null ? 'Score' : 'Used' }}
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+
+  <section class="score-graph">
+    <div class="section-label">Player Graph</div>
+
+    <h2>Score race visualization</h2>
+
+    <div class="graph-list">
+      @for (player of players; track player.id) {
+        <div class="graph-row" [class.active-player]="player.id === currentPlayer.id && !gameOver">
+          <div class="graph-label">
+            <strong>{{ player.name }}</strong>
+            <span>{{ totalScore(player) }} pts</span>
+          </div>
+
+          <div class="graph-track">
+            <div
+              class="graph-fill"
+              [style.width.%]="scorePercent(player)"
+            ></div>
+          </div>
+
+          <small>
+            {{ filledCategories(player) }}/13 categories · Upper bonus:
+            {{ upperBonus(player) }}
+          </small>
+        </div>
+      }
+    </div>
+
+    @if (winner) {
+      <div class="winner-box">
+        <span>Winner</span>
+        <strong>{{ winner.name }}</strong>
+        <p>{{ totalScore(winner) }} total points</p>
+      </div>
+    }
+  </section>
+
+  <section class="rules-panel">
+    <article>
+      <span>01</span>
+      <h3>Tabletop look</h3>
+      <p>
+        The dice tray, player token, and compact scorecard create a digital board-game feel.
+      </p>
+    </article>
+
+    <article>
+      <span>02</span>
+      <h3>Dice animation</h3>
+      <p>
+        Dice shake and flip while values update, then stop when the roll finishes.
+      </p>
+    </article>
+
+    <article>
+      <span>03</span>
+      <h3>Multiplayer race</h3>
+      <p>
+        The score graph compares each player as the game progresses.
+      </p>
+    </article>
+  </section>
+</div>
